@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Trace - Drafting Board</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div id="home-screen" class="overlay">
+        <div class="hero">
+            <h1 class="logo-text">TRACE<span>_</span></h1>
+            <p class="subtitle">SISTEMA DI DISEGNO VETTORIALE V.1</p>
+            <div class="divider"></div>
+            <button id="start-btn" class="main-btn">INIZIA PROGETTO</button>
+        </div>
+    </div>
+
+    <nav id="toolbar" class="hidden horizontal">
+        <div class="tool-section">
+            <button id="select-tool" title="Seleziona"><i data-lucide="mouse-pointer-2"></i></button>
+            <button id="pen-tool" class="active" title="Penna"><i data-lucide="pen"></i></button>
+            <button id="highlighter-tool" title="Evidenziatore"><i data-lucide="highlighter"></i></button>
+            <button id="eraser-tool" title="Gomma"><i data-lucide="eraser"></i></button>
+            <button id="hand-tool" title="Muovi Pagina"><i data-lucide="grab"></i></button>
+        </div>
+        <div class="tool-section">
+            <button id="undo-btn" title="Annulla"><i data-lucide="undo-2"></i></button>
+            <button id="redo-btn" title="Ripristina"><i data-lucide="redo-2"></i></button>
+        </div>
+        <div class="tool-section">
+            <input type="color" id="color-picker" value="#000000">
+            <input type="range" id="size-slider" min="1" max="50" value="3">
+        </div>
+        <div class="tool-section">
+            <button id="line-tool" title="Linea"><i data-lucide="minus"></i></button>
+            <button id="arrow-tool" title="Freccia"><i data-lucide="move-up-right"></i></button>
+            <button id="rect-tool" title="Rettangolo"><i data-lucide="square"></i></button>
+            <button id="circle-tool" title="Cerchio"><i data-lucide="circle"></i></button>
+            <button id="text-tool" title="Testo"><i data-lucide="type"></i></button>
+        </div>
+        <div class="tool-section">
+            <div class="grid-controls">
+                <button id="grid-toggle" title="Griglia"><i data-lucide="grid-3x3"></i></button>
+                <input type="color" id="grid-color-picker" value="#f0f0f0">
+            </div>
+            <button id="add-image" title="Immagine"><i data-lucide="image"></i></button>
+            <input type="file" id="file-input" hidden accept="image/*">
+        </div>
+        <div class="tool-section">
+            <button id="zoom-out"><i data-lucide="zoom-out"></i></button>
+            <span id="zoom-level">100%</span>
+            <button id="zoom-in"><i data-lucide="zoom-in"></i></button>
+        </div>
+        <div class="tool-section last">
+            <button id="save-pdf" class="btn-export">PDF</button>
+            <button id="clear-board" class="btn-danger"><i data-lucide="trash-2"></i></button>
+        </div>
+    </nav>
+
+    <canvas id="whiteboard" class="hidden"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>

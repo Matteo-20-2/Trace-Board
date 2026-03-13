@@ -1,0 +1,50 @@
+:root { --bg-light: #fdfdfd; --text-dark: #1a1a1a; }
+body, html { margin: 0; padding: 0; width: 100%; height: 100%; font-family: 'Inter', sans-serif; overflow: hidden; background: white; }
+
+/* Home Screen */
+.overlay { position: fixed; inset: 0; background: var(--bg-light); display: flex; align-items: center; justify-content: center; z-index: 10000; }
+.hero { text-align: center; }
+.logo-text { font-size: 4rem; font-weight: 800; letter-spacing: -2px; color: var(--text-dark); margin: 0; }
+.logo-text span { color: #ccc; font-weight: 300; }
+.subtitle { color: #888; font-size: 0.75rem; letter-spacing: 3px; margin: 10px 0; font-weight: 500; }
+.divider { width: 40px; height: 2px; background: #000; margin: 30px auto; }
+.main-btn { padding: 14px 40px; font-size: 0.8rem; font-weight: 600; border: 1.5px solid #000; background: #000; color: #fff; cursor: pointer; transition: 0.2s; }
+.main-btn:hover { background: transparent; color: #000; }
+
+/* Toolbar Base */
+#toolbar {
+    position: fixed; background: #fff; border-radius: 6px;
+    display: flex; box-shadow: 0 5px 15px rgba(0,0,0,0.1); z-index: 100;
+    border: 1px solid #ddd; touch-action: none; cursor: move; padding: 2px;
+}
+
+#toolbar.horizontal { flex-direction: row; align-items: center; height: 42px; }
+#toolbar.vertical { flex-direction: column; align-items: center; width: 42px; padding: 2px 0; }
+
+.tool-section { display: flex; gap: 2px; padding: 4px; }
+#toolbar.horizontal .tool-section { border-right: 1px solid #f0f0f0; align-items: center; padding: 0 6px; }
+#toolbar.vertical .tool-section { border-bottom: 1px solid #f0f0f0; flex-direction: column; align-items: center; padding: 6px 0; width: 100%; }
+.tool-section.last { border: none !important; }
+
+button { background: none; border: none; cursor: pointer; padding: 6px; border-radius: 4px; color: #444; display: flex; align-items: center; justify-content: center; }
+button svg { width: 18px; height: 18px; pointer-events: none; }
+button.active { background: #000; color: #fff; }
+
+#toolbar.horizontal input[type="range"] { width: 50px; }
+#toolbar.vertical input[type="range"] { transform: rotate(-90deg); width: 30px; height: 4px; margin: 15px 0; }
+
+input[type="color"] { width: 20px; height: 20px; border: 1px solid #ddd; cursor: pointer; padding: 0; background: none; }
+
+@media (max-width: 1024px) {
+    #toolbar.horizontal { height: 38px; }
+    #toolbar.vertical { width: 38px; }
+    button { padding: 4px; }
+    button svg { width: 16px; height: 16px; }
+    .tool-section { padding: 2px !important; }
+}
+
+canvas { background: white; display: block; touch-action: none; }
+.hidden { display: none !important; }
+#zoom-level { font-size: 9px; font-weight: bold; width: 35px; text-align: center; color: #666; }
+.btn-export { background: #000 !important; color: white !important; font-size: 9px; padding: 4px 6px; font-weight: bold; border-radius: 2px; }
+.btn-danger { color: #ff4d4d !important; }
